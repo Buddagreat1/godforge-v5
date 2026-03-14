@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="profile-page">
+
+    <div class="profile-banner"></div>
+
+    <div class="profile-avatar">
+        <img src="{{ url_for('static', filename='images/' + (user.avatar or 'avatar1.png')) }}">
+    </div>
+
+    <div class="profile-card">
+
+        <h2>{{ user.username }}</h2>
+
+        <div class="profile-stats">
+
+            <div class="stat">
+                <div class="stat-value">{{ user.level }}</div>
+                <div class="stat-label">Level</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-value">{{ user.rank }}</div>
+                <div class="stat-label">Rank</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-value">{{ user.forge_points }}</div>
+                <div class="stat-label">Forge Points</div>
+            </div>
+
+        </div>
+
+        <p><strong>Email:</strong> {{ user.email }}</p>
+
+        <p><strong>Bio:</strong></p>
+
+        <p>{{ user.bio }}</p>
+
+        {% if current_user.username == user.username %}
+
+        <div class="profile-actions">
+
+            <a href="{{ url_for('main.edit_profile') }}" class="profile-btn">
+                Edit Profile
+            </a>
+
+            <form action="{{ url_for('main.delete_profile') }}" method="POST"
+                  onsubmit="return confirm('Are you sure you want to delete your profile? This cannot be undone.')">
+
+                <button type="submit" class="delete-btn">
+                    Delete Profile
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

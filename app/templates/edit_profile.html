@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+
+<div class="edit-profile-page">
+
+<div class="profile-container">
+    <div class="profile-card">
+
+        <form method="POST">
+
+            <h2>Edit Your Bio</h2>
+
+            <textarea name="bio" rows="6" style="width:100%;">{{ current_user.bio }}</textarea>
+
+            <br><br>
+
+            <h3>Select Avatar</h3>
+
+            <div class="avatar-select">
+
+                <label>
+                    <input type="radio" name="avatar" value="avatar1.png">
+                    <img src="{{ url_for('static', filename='images/avatar1.png') }}">
+                </label>
+
+                <label>
+                    <input type="radio" name="avatar" value="avatar2.png">
+                    <img src="{{ url_for('static', filename='images/avatar2.png') }}">
+                </label>
+
+                <label>
+                    <input type="radio" name="avatar" value="avatar3.png">
+                    <img src="{{ url_for('static', filename='images/avatar3.png') }}">
+                </label>
+
+                <label>
+                    <input type="radio" name="avatar" value="avatar4.png">
+                    <img src="{{ url_for('static', filename='images/avatar4.png') }}">
+                </label>
+
+                <label>
+                    <input type="radio" name="avatar" value="avatar5.png">
+                    <img src="{{ url_for('static', filename='images/avatar5.png') }}">
+                </label>
+
+            </div>
+
+            <br>
+
+            <button type="submit">Save Changes</button>
+
+        </form>
+
+    </div>
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="news-page">
+
+    <h1 class="news-title">Forge News</h1>
+
+    <div class="news-container">
+
+        {% for post in posts %}
+
+        <div class="news-card">
+
+            <h2 class="news-post-title">{{ post.title }}</h2>
+
+            <div class="news-meta">
+                {{ post.date }} • Posted by {{ post.author }}
+            </div>
+
+            <p class="news-content">
+                {{ post.content }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

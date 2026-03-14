@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}GodForge V5{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="top-header">
+        <h1>GODFORGE V5</h1>
+    </header>
+
+    <!-- NAV BAR -->
+<nav class="navbar">
+
+    <div class="nav-left">
+        <a href="{{ url_for('main.home') }}"
+           class="{% if request.endpoint == 'main.home' %}active{% endif %}">
+           Home
+        </a>
+
+        <a href="{{ url_for('main.members') }}"
+           class="{% if request.endpoint == 'main.members' %}active{% endif %}">
+           Members
+        </a>
+
+        <a href="{{ url_for('main.news') }}"
+           class="{% if request.endpoint == 'main.news' %}active{% endif %}">
+           News
+        </a>
+
+        <a href="{{ url_for('main.forge') }}"
+           class="{% if request.endpoint == 'main.forge' %}active{% endif %}">
+           Forge
+        </a>
+
+        <a href="{{ url_for('main.settings') }}"
+           class="{% if request.endpoint == 'main.settings' %}active{% endif %}">
+           Settings
+        </a>
+    </div>
+
+<div class="nav-right">
+    {% if current_user.is_authenticated %}
+
+        <a href="{{ url_for('main.profile') }}" class="user-welcome">
+            {{ current_user.username }} 
+        </a>
+
+        <a href="{{ url_for('auth.logout') }}">Logout</a>
+
+    {% else %}
+
+        <a href="{{ url_for('auth.login') }}">Login</a>
+        <a href="{{ url_for('auth.register') }}">Register</a>
+
+    {% endif %}
+</div>
+
+</nav>
+
+    <!-- PAGE CONTENT AREA -->
+{% block content %}
+{% endblock %}
+
+</body>
+</html>

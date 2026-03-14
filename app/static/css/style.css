@@ -1,0 +1,649 @@
+:root {
+
+    /* HERO TEXT */
+    --hero-title-color: gold;
+    --hero-subtitle-color: #ffcc00;
+
+    /* GLOBAL COLORS */
+    --color-black: #30d31b;
+    --color-gold: gold;
+    --color-white: gold;
+
+    /* HEADER */
+    --header-bg: black;
+    --header-text: gold;
+    --header-border: gold;
+
+    /* NAVBAR */
+    --navbar-bg: #000000;
+    --navbar-link: gold;
+    --navbar-active-border: gold;
+
+    /* USER COLORS */
+    --user-welcome-color: rgb(2, 25, 139);
+    --own-profile-color: rgb(22, 0, 150);
+
+    /* PROFILE CARD */
+    --profile-card-bg: gold;
+    --profile-shadow: rgba(0,0,0,0.15);
+
+    /* HERO TEXT SHADOW */
+    --hero-shadow-1: #000;
+    --hero-shadow-2: #000;
+    --hero-shadow-3: #000;
+
+    /* AUTH PAGE */
+    --auth-bg-start: #0a0a0a;
+    --auth-bg-end: #1a1a1a;
+
+    /* AUTH BOX */
+    --auth-box-bg: #111;
+    --auth-border: gold;
+    --auth-shadow: rgba(255, 215, 0, 0.2);
+
+    /* INPUTS */
+    --input-bg: #222;
+    --input-border: #444;
+    --input-text: white;
+
+    /* BUTTON */
+    --button-bg: gold;
+    --button-text: black;
+    --button-hover: gold;
+
+    --member-card-bg: gold;
+}
+
+
+/* Reset default spacing */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* ============================= */
+/* TOP HEADER */
+/* ============================= */
+
+.top-header {
+    height: 96px;
+    background-color: var(--header-bg);
+    color: var(--header-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 3px solid var(--header-border);
+}
+
+.top-header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+/* ============================= */
+/* PAGE CONTENT */
+/* ============================= */
+
+.content {
+    padding: 40px;
+    text-align: center;
+}
+
+/* ============================= */
+/* NAVBAR */
+/* ============================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--navbar-bg);
+    padding: 0 30px;
+    height: 50px;
+}
+
+.nav-left,
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navbar a {
+    color: var(--navbar-link);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.navbar a.active {
+    border-bottom: 3px solid var(--navbar-active-border);
+    padding-bottom: 5px;
+}
+
+.nav-right {
+    gap: 15px;
+}
+
+.user-welcome {
+    color: var(--user-welcome-color);
+    font-weight: bold;
+}
+
+/* ============================= */
+/* PROFILE */
+/* ============================= */
+
+.profile-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 60px;
+}
+
+.profile-card {
+    background: var(--profile-card-bg);
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px var(--profile-shadow);
+    width: 400px;
+    text-align: left;
+}
+
+.profile-card h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.own-profile {
+    margin-top: 15px;
+    color: var(--own-profile-color);
+    font-weight: bold;
+}
+
+/* ============================= */
+/* HOME HERO */
+/* ============================= */
+
+.home-hero {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 120px);
+
+    background-image: url("/static/images/home-bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+        display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-content {
+    position: absolute;
+
+    top: 30%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    text-align: center;
+}
+
+.hero-content h2 {
+    color: var(--hero-title-color);
+    font-size: 60px;
+}
+
+.hero-subtitle {
+    color: var(--hero-subtitle-color);
+
+    text-shadow:
+        0 0 5px var(--hero-shadow-1),
+        0 0 10px var(--hero-shadow-2),
+        0 0 20px var(--hero-shadow-3);
+}
+
+/* ============================= */
+/* AUTH PAGE */
+/* ============================= */
+
+.auth-page {
+    min-height: calc(100vh - 120px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        to bottom right,
+        var(--auth-bg-start),
+        var(--auth-bg-end)
+    );
+}
+
+/* LOGIN BOX */
+
+.auth-box {
+    background: var(--auth-box-bg);
+    padding: 40px;
+    border-radius: 10px;
+    width: 350px;
+    text-align: center;
+
+    border: 1px solid var(--auth-border);
+    box-shadow: 0 0 20px var(--auth-shadow);
+}
+
+/* LOGIN TITLE */
+
+.auth-box h2 {
+    color: var(--color-gold);
+    margin-bottom: 20px;
+}
+
+/* INPUT FIELDS */
+
+.auth-box input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    color: var(--input-text);
+    border-radius: 5px;
+}
+
+/* BUTTON */
+
+.auth-box button {
+    width: 100%;
+    padding: 10px;
+
+    background: var(--button-bg);
+    border: none;
+    color: var(--button-text);
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.auth-box button:hover {
+    background: var(--button-hover);
+}
+
+/* ============================= */
+/* MEMBERS PAGE BACKGROUND */
+/* ============================= */
+
+.members-page {
+    min-height: 100vh;
+
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+        url("/static/images/members-bg.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    padding: 60px 20px;
+}
+
+/* ============================= */
+/* MEMBERS PAGE */
+/* ============================= */
+
+.members-title {
+    text-align: center;
+    color: gold;
+    font-size: 40px;
+}
+
+/* GRID */
+
+.members-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+
+    max-width: 900px;
+    margin: auto;
+    margin-top: 40px;
+}
+
+/* CARD */
+
+.member-card {
+
+    background: var(--member-card-bg);
+    border: 1px solid gold;
+    border-radius: 10px;
+
+    padding: 25px;
+    text-align: center;
+
+    box-shadow: 0 0 10px rgba(2, 2, 2, 0.281);
+
+}
+
+/* AVATAR */
+
+.member-avatar {
+
+    width: 90px;
+    height: 90px;
+
+    border-radius: 50%;
+    border: 2px solid gold;
+
+    margin-bottom: 15px;
+
+}
+
+/* USERNAME */
+
+.member-name {
+
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+
+}
+
+/* ROLE */
+
+.member-role {
+
+    font-size: 14px;
+    color: gold;
+
+    margin: 10px 0 20px 0;
+
+}
+
+/* BUTTON */
+
+.member-profile-btn {
+
+    display: inline-block;
+
+    background: gold;
+    color: black;
+
+    padding: 8px 15px;
+    border-radius: 5px;
+
+    text-decoration: none;
+    font-weight: bold;
+
+}
+
+.member-profile-btn:hover {
+
+    background: #e6c200;
+
+}
+
+/* ============================= */
+/* PROFILE PAGE BACKGROUND */
+/* ============================= */
+
+.profile-page {
+
+    min-height: calc(100vh - 120px);
+
+    background-image: url("/static/images/profile-pg-bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+/* PROFILE PAGE */
+
+.profile-page {
+
+    min-height: calc(100vh - 120px);
+
+    background-image: url("/static/images/profile-pg-bg.png");
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+}
+
+
+
+/* AVATAR */
+
+.profile-avatar {
+
+    margin-top: -60px;
+
+}
+
+.profile-avatar img {
+
+    width: 120px;
+    height: 120px;
+
+    border-radius: 50%;
+
+    border: 4px solid gold;
+
+}
+
+/* CARD */
+
+.profile-card {
+
+    background: gold;
+
+    padding: 40px;
+
+    width: 420px;
+
+    border-radius: 10px;
+
+    text-align: center;
+
+    margin-top: 20px;
+
+}
+
+/* STATS */
+
+.profile-stats {
+
+    display: flex;
+
+    justify-content: space-around;
+
+    margin: 20px 0;
+
+}
+
+.stat-value {
+
+    font-size: 22px;
+    font-weight: bold;
+
+}
+
+.stat-label {
+
+    font-size: 12px;
+
+}
+
+.avatar-select {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    justify-items: center;
+    margin-top: 10px;
+}
+
+.avatar-select label {
+    cursor: pointer;
+}
+
+.avatar-select img {
+    width: 80px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+}
+
+.avatar-select img:hover {
+    transform: scale(1.1);
+    transition: 0.2s;
+}
+
+.edit-profile-page {
+    min-height: 100vh;
+
+    background-image: url("/static/images/edit-pro-pg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.member-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 3px solid gold;
+    margin-bottom: 10px;
+}
+
+.profile-btn {
+    background: gold;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.profile-btn:hover {
+    background: #ffcc00;
+}
+
+.member-card:hover {
+    transform: scale(1.05);
+    transition: 0.2s;
+}
+
+.profile-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.delete-btn {
+    background: red;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: darkred;
+}
+
+/* ============================= */
+/* NEWS PAGE */
+/* ============================= */
+
+/* ============================= */
+/* NEWS PAGE BACKGROUND */
+/* ============================= */
+
+.news-page {
+
+    min-height: calc(100vh - 120px);
+
+    background-image: url("/static/images/news-pg-bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    padding: 60px 20px;
+
+}
+
+/* TITLE */
+
+.news-title {
+
+    text-align: center;
+    font-size: 42px;
+    color: gold;
+    margin-bottom: 40px;
+
+}
+
+/* CONTAINER */
+
+.news-container {
+
+    max-width: 900px;
+    margin: auto;
+
+}
+
+/* NEWS CARD */
+
+.news-card {
+
+    background: rgba(0,0,0,0.75);
+    border: 2px solid gold;
+    border-radius: 12px;
+
+    padding: 25px;
+    margin-bottom: 30px;
+
+    color: white;
+
+}
+
+/* POST TITLE */
+
+.news-post-title {
+
+    color: gold;
+    margin-bottom: 10px;
+
+}
+
+/* META */
+
+.news-meta {
+
+    font-size: 14px;
+    color: #ccc;
+    margin-bottom: 15px;
+
+}
+
+/* CONTENT */
+
+.news-content {
+
+    line-height: 1.6;
+
+}
